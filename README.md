@@ -194,6 +194,59 @@ Report the actual device, warmup count, image count, image size, precision, late
 
 Interim RoadWork validation at epoch 14: precision 0.598, recall 0.428, mAP50 0.431, mAP50-95 0.227. This was a partially completed run, not the final selected-checkpoint evaluation. COCO stop-sign model metrics, final held-out evaluation, calibration accuracy, model size, CPU/GPU FPS, latency, and optimization gains: **not available yet**. Record results only from completed runs. The partial checkpoint remains in the user's Google Drive and is not committed here.
 
+## Simulated examples — NOT MEASURED
+
+> **These are fabricated illustrative values for report-layout planning only. They are not results from training, evaluation, inference, or benchmarking. Do not cite them as achieved performance. Replace or remove this section after the real Colab runs.**
+
+### Projected metrics (illustrative only)
+
+| Specialist model | Projected precision | Projected recall | Projected mAP50 | Projected mAP50–95 |
+|---|---:|---:|---:|---:|
+| ROADWork YOLO11n (`cone`, `barrier`) | 0.69 | 0.56 | 0.55 | 0.31 |
+| COCO YOLO11n (`stop_sign`) | 0.82 | 0.68 | 0.76 | 0.43 |
+
+Illustrative per-class ROADWork AP values: `cone` AP50 0.62 / AP50–95 0.35; `barrier` AP50 0.48 / AP50–95 0.27. Their macro averages match the projected ROADWork mAP values above. The actual epoch-14 RoadWork metrics are listed separately in the Results section above.
+
+### Projected learning-curve points (illustrative only)
+
+| Epoch | ROADWork projected mAP50 | ROADWork projected mAP50–95 | COCO projected mAP50 | COCO projected mAP50–95 |
+|---:|---:|---:|---:|---:|
+| 5 | 0.30 | 0.15 | 0.55 | 0.28 |
+| 10 | 0.39 | 0.20 | 0.66 | 0.36 |
+| 20 | 0.49 | 0.28 | 0.73 | 0.42 |
+| 25 | 0.55 | 0.31 | 0.76 | 0.43 |
+
+These points are not extracted from `results.csv`; any curve plotted from them would be a simulated illustration and must be labeled the same way.
+
+### Synthetic prediction-overlay text (not model output)
+
+```text
+cone      confidence=0.89  box=(210,198,267,255)  distance≈4.2 m
+barrier   confidence=0.83  box=(370,176,603,266)  distance≈7.1 m
+stop_sign confidence=0.78  box=(720,111,768,159)  distance≈12.5 m
+```
+
+The boxes above are invented examples, not detections on an image. The distances only illustrate the format using the example camera configuration and assumed object heights; they are not calibrated measurements.
+
+### Simulated benchmark layout (not measured)
+
+| Runtime / mode | Illustrative latency | Illustrative FPS |
+|---|---:|---:|
+| CPU, FP32 | 220 ms/image | 4.55 |
+| Tesla T4, FP32 | 45 ms/image | 22.22 |
+| Tesla T4, FP16 | 34 ms/image | 29.41 |
+
+This hypothetical table implies a 24.4% latency reduction for FP16 relative to FP32. No speed or accuracy benefit has been measured; actual benchmark files are pending.
+
+### Predicted failure modes (not observed)
+
+- Small or distant cones may be missed.
+- A partly occluded barrier may receive a weak box or be missed.
+- A small stop sign may be difficult to detect in a wide scene.
+- Monocular distances may be inaccurate when the camera calibration, physical object height, or detected box height differs from the assumptions.
+
+These are anticipated risks, not documented model failures. The test suite, real failure review, and all final metrics remain pending execution.
+
 ## Candidate and contact
 
 - Name: Aniket Kumar Singh
