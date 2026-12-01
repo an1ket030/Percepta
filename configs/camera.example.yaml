@@ -1,0 +1,22 @@
+# Example only. Replace with measured camera calibration before interpreting distances.
+calibration_status: example_assumption
+camera:
+  focal_length_px: 800.0
+  image_width: 1280
+  image_height: 720
+  principal_point_x: 640.0
+  principal_point_y: 360.0
+objects:
+  cone:
+    reference_height_m: 0.30
+    dimension_status: illustrative_assumption
+  barrier:
+    reference_height_m: 0.80
+    dimension_status: illustrative_assumption
+  stop_sign:
+    reference_height_m: 0.75
+    dimension_status: illustrative_assumption
+estimator:
+  min_box_height_px: 4
+  min_detection_confidence: 0.25
+  smoothing_alpha: 0.35

@@ -1,0 +1,20 @@
+data_root: data
+sources:
+  roadwork:
+    root: data/raw/roadwork
+    enabled: true
+    # Populate only after inspecting the actual annotation files.
+    annotation_format: inspect_first
+    class_map: {}
+  bdd100k:
+    root: data/raw/bdd100k
+    enabled: true
+    annotation_format: inspect_first
+    # BDD generic traffic signs are not stop_sign labels.
+    class_map: {}
+target_classes: [cone, barrier, stop_sign]
+splits:
+  seed: 42
+  train: 0.8
+  val: 0.1
+  test: 0.1

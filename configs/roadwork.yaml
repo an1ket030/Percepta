@@ -1,0 +1,16 @@
+annotation_archive: /content/data/raw/roadwork/annotations.zip
+image_archive: /content/data/raw/roadwork/images.zip
+output: /content/data/processed/roadwork
+target_classes: [cone, barrier]
+class_map:
+  Cone: cone
+  Barrier: barrier
+  Barricade: barrier
+# Drum remains excluded: it is not one of the required output classes and is a
+# distinct ROADWork annotation category. Inspect samples before accepting the
+# Barrier + Barricade merge as visually consistent.
+reviewed_mappings:
+  Barricade: true
+splits:
+  train: annotations/instances_train_gps_split.json
+  val: annotations/instances_val_gps_split.json

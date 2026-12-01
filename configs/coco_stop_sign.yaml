@@ -1,0 +1,18 @@
+# COCO 2017 source declaration. Values are provisional until the actual official
+# annotation JSON is inspected in Colab; never fill counts from estimates.
+dataset: COCO 2017
+purpose: primary stop_sign source
+annotation_archive: /content/data/raw/coco/annotations_trainval2017.zip
+image_archives:
+  train: /content/data/raw/coco/train2017.zip
+  val: /content/data/raw/coco/val2017.zip
+output: /content/data/processed/coco_stop_sign
+source_category_name: stop sign
+target_class: stop_sign
+source_splits:
+  train: instances_train2017.json
+  val: instances_val2017.json
+# The converter must inspect category names/counts from source JSON before
+# conversion. Only filtered positive images should be copied from the archives.
+# Audit selected images for visible cones/barriers lacking COCO annotations;
+# exclude such images or add verified boxes before mixed-source training.

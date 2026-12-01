@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Local datasets and experiments
+/data/raw/
+/data/processed/
+/runs/
+/outputs/
+/models/*.pt
+/models/*.onnx
+/models/*.engine
+/results/generated/
+/colab_project_source.zip
+
+# Editors and secrets
+.env
+.idea/
+.vscode/
+*.log
+Thumbs.db
+Desktop.ini
