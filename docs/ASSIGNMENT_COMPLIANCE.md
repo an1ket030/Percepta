@@ -11,12 +11,12 @@ Status is based on the saved Kaggle run artifacts and the user's reported visual
 | Dataset taxonomy and conversion | Complete for selected training sources | ROADWork and COCO exact class mappings and split counts recorded in README; converted labels were visually checked |
 | BDD100K context use | Pending | Not downloaded or reviewed; no BDD labels used or remapped |
 | Qualitative predictions | Complete, small sample | Four predictions per specialist were generated and visually reviewed; this is not exhaustive evaluation |
-| Combined three-class CLI | Implemented, end-to-end run pending | scripts/predict.py combines both specialist models; examples so far were produced by running specialists separately |
+| Combined three-class CLI | Verified | User ran scripts/predict.py on a ROADWork validation image and visually confirmed the annotated output |
 | Geometry-based distance | Code implemented, accuracy unvalidated | percepta/geometry/distance.py uses Z=fH/h; camera calibration and physical object heights are assumptions, with no measured distance-error evaluation |
-| CPU/GPU performance | Pending | No controlled benchmark of the combined pipeline on a common image set |
-| FP16 optimization comparison | Pending | No FP32-versus-FP16 speed and accuracy experiment |
+| CPU/GPU performance | Partially complete | Same 50 ROADWork validation images: CPU mean 129.33 ms/image (7.73 FPS); Tesla T4 FP32 mean 26.21 ms/image (38.15 FPS); GPU FP16 timing result not yet available |
+| FP16 validation comparison | Complete; speed pending | FP32/FP16 validation metrics were close for both models; see README. GPU FP16 benchmark timing remains pending |
 | Failure analysis | Pending | No specific misses or false positives were documented from the eight-image sample review |
-| Automated tests | Not run | Tests exist under tests/; no pass claim is made |
+| Automated tests | Passed | 6 tests passed in 0.04 seconds |
 
 ## Selected-checkpoint validation metrics
 
