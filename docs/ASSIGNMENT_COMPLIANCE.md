@@ -1,19 +1,30 @@
 # Assignment compliance
 
-Status reflects the project after dataset preparation, inference/benchmark scaffolding, and a partially completed RoadWork transfer-learning run in Colab. The run stopped during epoch 15 of 50; no COCO training or final combined-system evaluation has been completed.
+Status is based on the saved Kaggle run artifacts and the user's reported visual review.
 
-| Requirement | Status | Implementation | Evidence |
-|---|---|---|---|
-| Detect cone | Partial | ROADWork specialist detector | Pretrained YOLO11n fine-tuning reached 14 complete epochs; interim validation only; checkpoint is in user's Drive, not this repository |
-| Detect barrier | Partial | ROADWork `Barrier` + reviewed `Barricade` specialist detector | Same interrupted run; `Drum` excluded |
-| Detect stop sign | Pending training | COCO specialist detector | Exact COCO `stop sign` category audited and converted |
-| Use BDD100K | Deferred | Qualitative/domain-shift only under revised dataset strategy | Not downloaded; do not use as empty-label training data |
-| Transfer learning | Partial | Fine-tune pretrained YOLO11n weights on each specialist dataset | RoadWork run used pretrained `yolo11n.pt`, 14/50 completed epochs; COCO run not started |
-| Geometry-based distance | Partial | Pinhole estimator `Z=fH/h` | `percepta/geometry/distance.py`; camera/object values are illustrative |
-| Distance annotation | Implemented, unverified | Combined image/video inference overlay | `scripts/predict.py`; needs trained weights and measured camera inputs |
-| Edge optimization | Planned | Compare default GPU precision with FP16 inference; nano model is lightweight baseline | `scripts/benchmark_inference.py`; no measurements yet |
-| CPU FPS | Pending | Combined-model inference benchmark | `scripts/benchmark_inference.py`; requires both trained weights |
-| GPU FPS | Pending | Combined-model inference benchmark | `scripts/benchmark_inference.py`; requires both trained weights |
-| Before/after comparison | Pending | Same images/image size, FP32 versus FP16 GPU | No experiment run |
-| Clean modular implementation | Implemented | Separate data, geometry, detection, inference, and scripts modules | Source tree |
-| Optional geometry experiments | Not started | Only after core pipeline | Not required by assignment |
+| Requirement | Status | Evidence / remaining work |
+|---|---|---|
+| Detect cone | Implemented and trained | ROADWork YOLO11n, 25 total epochs; validation mAP50 0.611 and mAP50–95 0.347 |
+| Detect barrier | Implemented and trained | ROADWork Barrier + visually approved Barricade → barrier; Drum excluded; validation mAP50 0.391 and mAP50–95 0.207 |
+| Detect stop sign | Implemented and trained | COCO exact stop sign category, 25 epochs; 69-image validation mAP50 0.885 and mAP50–95 0.771 on a separate best-checkpoint evaluation |
+| Transfer learning | Complete for both specialists | Both initialized from pretrained YOLO11n; ROADWork resumed from its 15-epoch checkpoint to 25 total epochs |
+| Dataset taxonomy and conversion | Complete for selected training sources | ROADWork and COCO exact class mappings and split counts recorded in README; converted labels were visually checked |
+| BDD100K context use | Pending | Not downloaded or reviewed; no BDD labels used or remapped |
+| Qualitative predictions | Complete, small sample | Four predictions per specialist were generated and visually reviewed; this is not exhaustive evaluation |
+| Combined three-class CLI | Implemented, end-to-end run pending | scripts/predict.py combines both specialist models; examples so far were produced by running specialists separately |
+| Geometry-based distance | Code implemented, accuracy unvalidated | percepta/geometry/distance.py uses Z=fH/h; camera calibration and physical object heights are assumptions, with no measured distance-error evaluation |
+| CPU/GPU performance | Pending | No controlled benchmark of the combined pipeline on a common image set |
+| FP16 optimization comparison | Pending | No FP32-versus-FP16 speed and accuracy experiment |
+| Failure analysis | Pending | No specific misses or false positives were documented from the eight-image sample review |
+| Automated tests | Not run | Tests exist under tests/; no pass claim is made |
+
+## Selected-checkpoint validation metrics
+
+| Source / class | Images | Instances | Precision | Recall | mAP50 | mAP50–95 |
+|---|---:|---:|---:|---:|---:|---:|
+| ROADWork / cone | 1,301 | 5,396 | 0.712 | 0.599 | 0.611 | 0.347 |
+| ROADWork / barrier | 925 | 2,427 | 0.571 | 0.383 | 0.391 | 0.207 |
+| ROADWork / all | 1,718 | 7,823 | 0.642 | 0.491 | 0.501 | 0.277 |
+| COCO val2017 / stop_sign | 69 | 75 | 0.915 | 0.800 | 0.885 | 0.771 |
+
+COCO's training-run final evaluation reported mAP50–95 0.764; the later separate evaluation of best.pt reported 0.771. Both values are retained in project documentation. The 69-image validation set is small.

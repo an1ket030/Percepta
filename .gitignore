@@ -16,6 +16,7 @@ venv/
 /models/*.engine
 /results/generated/
 /colab_project_source.zip
+/Percepta_submission_artifacts.zip
 
 # Editors and secrets
 .env
