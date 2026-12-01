@@ -1,7 +1,7 @@
 # ERIC Robotics: Object Detection and Distance Estimation
 
 **Candidate:** Aniket Kumar Singh  
-**Contact:** Phone `<INSERT_PHONE_NUMBER>` · Email `<INSERT_EMAIL_ADDRESS>`
+**Contact:** Phone `9234447353` · Email `contactwaniket@gmail.com`
 
 This project builds a modular perception pipeline for detecting cones, barriers, and stop signs, estimating approximate camera-relative distance from monocular geometry, and measuring inference performance for CPU/GPU and edge-oriented deployment.
 
@@ -197,8 +197,8 @@ Interim RoadWork validation at epoch 14: precision 0.598, recall 0.428, mAP50 0.
 ## Candidate and contact
 
 - Name: Aniket Kumar Singh
-- Phone: `<INSERT_PHONE_NUMBER>`
-- Email: `<INSERT_EMAIL_ADDRESS>`
+- Phone: `9234447353`
+- Email: `contactwaniket@gmail.com`
 
 ## License and data
 
