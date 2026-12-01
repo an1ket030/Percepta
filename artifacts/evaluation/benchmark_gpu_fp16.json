@@ -1,0 +1,13 @@
+{
+  "device": "0",
+  "precision": "fp16",
+  "gpu": "Tesla T4",
+  "image_size": 640,
+  "images": 50,
+  "warmup_images": 10,
+  "mean_latency_ms": 29.156665040027292,
+  "median_latency_ms": 28.399790498951916,
+  "p95_latency_ms": 32.825021000462584,
+  "end_to_end_fps": 34.29747533290124,
+  "detections_emitted": 230
+}

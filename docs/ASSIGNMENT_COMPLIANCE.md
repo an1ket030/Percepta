@@ -13,9 +13,9 @@ Status is based on the saved Kaggle run artifacts and the user's reported visual
 | Qualitative predictions | Complete, small sample | Four predictions per specialist were generated and visually reviewed; this is not exhaustive evaluation |
 | Combined three-class CLI | Verified | User ran scripts/predict.py on a ROADWork validation image and visually confirmed the annotated output |
 | Geometry-based distance | Code implemented, accuracy unvalidated | percepta/geometry/distance.py uses Z=fH/h; camera calibration and physical object heights are assumptions, with no measured distance-error evaluation |
-| CPU/GPU performance | Partially complete | Same 50 ROADWork validation images: CPU mean 129.33 ms/image (7.73 FPS); Tesla T4 FP32 mean 26.21 ms/image (38.15 FPS); GPU FP16 timing result not yet available |
-| FP16 validation comparison | Complete; speed pending | FP32/FP16 validation metrics were close for both models; see README. GPU FP16 benchmark timing remains pending |
-| Failure analysis | Pending | No specific misses or false positives were documented from the eight-image sample review |
+| CPU/GPU/FP16 performance | Complete for a 50-image sample | CPU 129.33 ms/image; T4 FP32 26.21 ms/image; T4 FP16 29.16 ms/image. FP16 was slower in this run; raw reports are in artifacts/evaluation/ |
+| FP16 validation comparison | Complete | FP32/FP16 validation metrics were close for both models; COCO validation has only 69 images |
+| Failure analysis | Limited sample review only | User reported the eight specialist examples looked good; no categorized failures or broader analysis were recorded |
 | Automated tests | Passed | 6 tests passed in 0.04 seconds |
 
 ## Selected-checkpoint validation metrics

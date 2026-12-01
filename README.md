@@ -93,8 +93,9 @@ The combined two-model pipeline was benchmarked on the same 50 sorted ROADWork v
 |---|---:|---:|---:|---:|---:|
 | CPU, FP32/default | 129.33 ms/image | 127.92 ms | 138.10 ms | 7.73 images/s | 229 |
 | Tesla T4, FP32/default | 26.21 ms/image | 25.97 ms | 28.56 ms | 38.15 images/s | 229 |
+| Tesla T4, FP16 | 29.16 ms/image | 28.40 ms | 32.83 ms | 34.30 images/s | 230 |
 
-The benchmark output provided so far does not include the completed GPU FP16 timing report, so no FP16 speed claim is made. Ultralytics emitted a deprecation warning for the benchmark's `half` option.
+FP16 was about 11% slower than GPU FP32 by mean latency in this run and emitted one additional detection. Ultralytics emitted a deprecation warning for the benchmark's `half` option. Raw benchmark reports and the validation comparison are in [artifacts/evaluation](artifacts/evaluation/).
 
 ### FP32 versus FP16 validation
 
@@ -107,7 +108,24 @@ Each specialist was evaluated on its own validation split with AMP disabled. FP1
 | COCO stop sign | FP32 | 0.908 | 0.7666 |
 | COCO stop sign | FP16 | 0.909 | 0.7654 |
 
-These observed changes are small; the COCO validation set has only 69 images. They do not establish that FP16 is faster for this pipeline.
+These observed metric changes are small; the COCO validation set has only 69 images. For this run, FP16 did not improve pipeline speed.
+
+## Assignment deliverables checklist
+
+| Deliverable | Status | Evidence or remaining work |
+|---|---|---|
+| Detect cones and barriers | Complete | Trained ROADWork YOLO11n checkpoint, validation metrics, and sample predictions included |
+| Detect stop signs | Complete | Trained COCO YOLO11n checkpoint, validation metrics, and sample predictions included |
+| Transfer learning and training evidence | Complete | 25-epoch runs; checkpoints, arguments, CSV logs, plots, and confusion matrices included |
+| Dataset rationale and annotation handling | Complete for selected training datasets | ROADWork and COCO mappings/counts documented; BDD100K was not used to train these detectors |
+| Combined inference | Complete | CLI run and annotated output visually checked by the user |
+| Distance estimation | Implemented; empirical validation remains | Example camera calibration and object dimensions are assumptions; measured-distance error has not been evaluated |
+| Validation examples and qualitative review | Complete for a small sample | Four images per specialist were visually reviewed; this is not a comprehensive error study |
+| CPU, GPU FP32, and GPU FP16 benchmark | Complete for a 50-image sample | Reports included; FP16 was slower than GPU FP32 in this run |
+| Automated tests | Complete | 6 passed |
+| BDD100K driving-context review | Not completed | No BDD100K images were downloaded or reviewed |
+| Systematic failure analysis | Not completed | No categorized misses/false positives were recorded; the reviewed sample was small |
+| Submission email | Drafted, not sent | Draft provided in this conversation; email has not been sent |
 
 ## Running inference
 
@@ -135,12 +153,7 @@ The project also supports video and webcam sources. The combined `scripts/predic
 
 The geometry module uses the pinhole approximation `Z = fH/h`, where `f` is focal length in pixels, `H` is assumed object height, and `h` is the detected box height. The example camera configuration contains illustrative assumptions. No measured camera calibration, object dimensions, or distance-error validation was supplied. Treat any distance output as approximate and uncalibrated; do not present it as a measured range.
 
-Remaining evaluation work:
-
-- The completed CPU/GPU benchmark used 50 ROADWork validation images; the GPU FP16 timing result has not yet been provided.
-- FP32 versus FP16 validation metrics were compared, but the FP16 benchmark timing remains outstanding.
-- BDD100K context review has not yet been completed.
-- No specific failure cases were recorded during the small visual sample review.
+Remaining evaluation work: BDD100K qualitative context review, measured distance-error validation with real calibration, and systematic failure analysis on a broader sample.
 
 ## Repository contents
 
@@ -150,6 +163,7 @@ Remaining evaluation work:
 - `artifacts/models/`: selected best checkpoints
 - `artifacts/training/`: actual training arguments, CSV logs, curves, confusion matrices, and validation examples
 - `artifacts/predictions/`: eight visually reviewed annotated sample images
+- `artifacts/evaluation/`: benchmark JSON reports, FP32/FP16 validation metrics, and test output
 - `tests/`: unit tests (6 passed)
 
 Dataset archives, extracted datasets, caches, and credentials are excluded from Git. ROADWork source data is attributed to its provider; use of each dataset remains subject to its license and terms.

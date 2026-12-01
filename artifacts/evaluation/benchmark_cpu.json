@@ -1,0 +1,12 @@
+{
+  "device": "cpu",
+  "precision": "fp32/default",
+  "image_size": 640,
+  "images": 50,
+  "warmup_images": 10,
+  "mean_latency_ms": 129.33094420019188,
+  "median_latency_ms": 127.91833449955448,
+  "p95_latency_ms": 138.09773600041808,
+  "end_to_end_fps": 7.732101595516816,
+  "detections_emitted": 229
+}
