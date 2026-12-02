@@ -110,23 +110,6 @@ Each specialist was evaluated on its own validation split with AMP disabled. FP1
 
 These observed metric changes are small; the COCO validation set has only 69 images. For this run, FP16 did not improve pipeline speed.
 
-## Assignment deliverables checklist
-
-| Deliverable | Status | Evidence or remaining work |
-|---|---|---|
-| Detect cones and barriers | Complete | Trained ROADWork YOLO11n checkpoint, validation metrics, and sample predictions included |
-| Detect stop signs | Complete | Trained COCO YOLO11n checkpoint, validation metrics, and sample predictions included |
-| Transfer learning and training evidence | Complete | 25-epoch runs; checkpoints, arguments, CSV logs, plots, and confusion matrices included |
-| Dataset rationale and annotation handling | Complete for selected training datasets | ROADWork and COCO mappings/counts documented; BDD100K was not used to train these detectors |
-| Combined inference | Complete | CLI run and annotated output visually checked by the user |
-| Distance estimation | Implemented; empirical validation remains | Example camera calibration and object dimensions are assumptions; measured-distance error has not been evaluated |
-| Validation examples and qualitative review | Complete for a small sample | Four images per specialist were visually reviewed; this is not a comprehensive error study |
-| CPU, GPU FP32, and GPU FP16 benchmark | Complete for a 50-image sample | Reports included; FP16 was slower than GPU FP32 in this run |
-| Automated tests | Complete | 6 passed |
-| BDD100K driving-context review | Not completed | No BDD100K images were downloaded or reviewed |
-| Systematic failure analysis | Not completed | No categorized misses/false positives were recorded; the reviewed sample was small |
-| Submission email | Drafted, not sent | Draft provided in this conversation; email has not been sent |
-
 ## Running inference
 
 Install the training and vision dependencies:
